@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simon Wallis — Global Technology Visionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112040;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f4f0e8;
+    --cream-dim: #e8e2d6;
+    --slate: #8a9bb5;
+    --white: #ffffff;
+    --red-accent: #c0392b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 5rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 15% 70%, rgba(17,32,64,0.8) 0%, transparent 60%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 12vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-tagline {
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream-dim);
+    max-width: 640px;
+    margin-top: 1.8rem;
+    line-height: 1.55;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1.2rem; margin-top: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    position: absolute; right: 5rem; bottom: 6rem;
+    display: flex; flex-direction: column; gap: 2rem; align-items: flex-end;
+    opacity: 0;
+    animation: fadeLeft 0.8s 1s forwards;
+  }
+  .stat {
+    text-align: right;
+    border-right: 2px solid var(--gold);
+    padding-right: 1.2rem;
+  }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-top: 0.2rem;
+  }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    opacity: 0; animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-indicator span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 7rem 5rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 3rem;
+    line-height: 1;
+  }
+
+  /* ── IMPACT NUMBERS ── */
+  .impact {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .impact-item {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .impact-item:last-child { border-right: none; }
+  .impact-item:hover { background: rgba(201,168,76,0.04); }
+  .impact-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .impact-desc {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--cream-dim);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+  .impact-subtext {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--slate);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--navy); }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about-left {}
+  .about-right {
+    font-size: 1.18rem;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    font-weight: 300;
+  }
+  .about-right p + p { margin-top: 1.4rem; }
+  .about-right strong { color: var(--cream); font-weight: 400; }
+
+  .competency-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    margin-top: 2.5rem;
+  }
+  .competency-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgba(138,155,181,0.15);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .competency-tag:hover { border-color: rgba(201,168,76,0.4); color: var(--gold); }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: var(--navy-mid); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+  .timeline-item {
+    padding: 0 0 4.5rem 3.5rem;
+    position: relative;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 0.5rem;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px var(--navy-mid), 0 0 12px rgba(201,168,76,0.4);
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--slate);
+    margin-bottom: 1.2rem;
+    padding: 0.5rem 0.8rem;
+    border-left: 2px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.03);
+  }
+  .timeline-summary {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--cream-dim);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .achievement-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .achievement-list li {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--cream-dim);
+    padding-left: 1.4rem;
+    position: relative;
+  }
+  .achievement-list li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+  }
+  .achievement-list li strong { color: var(--cream); font-weight: 400; }
+
+  /* ── CREDENTIALS ── */
+  .credentials { background: var(--navy); }
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .cred-card {
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    background: rgba(201,168,76,0.02);
+  }
+  .cred-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-3px);
+  }
+  .cred-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .cred-title {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .cred-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .contact-left .section-title { margin-bottom: 1.5rem; }
+  .contact-subtext {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--cream-dim);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+  }
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .contact-detail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .contact-detail-value {
+    font-size: 1rem;
+    color: var(--cream);
+  }
+  .contact-detail-value a {
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-detail-value a:hover { color: var(--gold); border-color: var(--gold); }
+
+  .contact-right {
+    display: flex; flex-direction: column;
+    gap: 1.5rem;
+  }
+  .availability-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #4ade80;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(74,222,128,0.25);
+    background: rgba(74,222,128,0.06);
+    width: fit-content;
+  }
+  .availability-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4ade80;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .highlight-box {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    background: rgba(201,168,76,0.03);
+  }
+  .highlight-box-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .highlight-box p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--cream-dim);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    padding: 2rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: rgba(201,168,76,0.4);
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 5rem; }
+    .hero-stats { right: 1.5rem; bottom: 5rem; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .impact-item { border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .cred-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SW</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-eyebrow">Global Technology Visionary</div>
+  <h1 class="hero-name">Simon<br><span>Wallis</span></h1>
+  <p class="hero-tagline">Architecting enterprise-scale transformation, high-performance engineering, and cloud-first innovation across global platforms.</p>
+  <div class="hero-cta">
+    <a href="#experience" class="btn-primary">View Experience</a>
+    <a href="#contact" class="btn-secondary">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">20+</div>
+      <div class="stat-label">Years at ELC</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">800+</div>
+      <div class="stat-label">Global Team</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">$114M</div>
+      <div class="stat-label">Budget Managed</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section class="impact" id="impact">
+  <div class="section-label">Career Highlights</div>
+  <div class="section-title">Measurable Impact</div>
+  <div class="impact-grid">
+    <div class="impact-item reveal">
+      <span class="impact-number">$72.6M</span>
+      <div class="impact-desc">D2C Revenue Increase</div>
+      <div class="impact-subtext">Platform optimization & cloud architecture</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">$25.4M</span>
+      <div class="impact-desc">Technology Spend Reduced</div>
+      <div class="impact-subtext">800+ vendors → 8 strategic partners</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">68%</span>
+      <div class="impact-desc">Faster Incident Resolution</div>
+      <div class="impact-subtext">Worldwide MTTR improvement</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">$13.5M</span>
+      <div class="impact-desc">Hosting & Licensing Saved</div>
+      <div class="impact-subtext">Competitive benchmarking & renegotiation</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">600+</span>
+      <div class="impact-desc">Global D2C Sites Led</div>
+      <div class="impact-subtext">All brands & regions</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">100%</span>
+      <div class="impact-desc">Compliance Achieved</div>
+      <div class="impact-subtext">PCI, SOX, GDPR across global markets</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">$2.5B</span>
+      <div class="impact-desc">Tom Ford Acquisition</div>
+      <div class="impact-subtext">D2C tech integration leadership</div>
+    </div>
+    <div class="impact-item reveal">
+      <span class="impact-number">70%</span>
+      <div class="impact-desc">Faster Feature Deployment</div>
+      <div class="impact-subtext">Unified product & engineering teams</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-layout">
+    <div class="about-left reveal">
+      <div class="section-label">About</div>
+      <div class="section-title">Fusing Vision with Execution</div>
+      <div class="competency-grid">
+        <div class="competency-tag">Digital Transformation</div>
+        <div class="competency-tag">Cloud Modernization</div>
+        <div class="competency-tag">Enterprise Architecture</div>
+        <div class="competency-tag">AI Innovation</div>
+        <div class="competency-tag">Cybersecurity Governance</div>
+        <div class="competency-tag">Platform Scalability</div>
+        <div class="competency-tag">Global Operations</div>
+        <div class="competency-tag">Cost Optimization</div>
+        <div class="competency-tag">Vendor Management</div>
+        <div class="competency-tag">Talent Development</div>
+        <div class="competency-tag">Regulatory Compliance</div>
+        <div class="competency-tag">Technical Roadmaps</div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <p>Accomplished in fusing <strong>strategic vision with deep technical acuity</strong> to modernize global platforms, scale high-performing organizations, and steer complex enterprises through disruption.</p>
+      <p>History of running toward the hardest problems — translating ambiguity into structured action, stabilizing environments under pressure, and architecting solutions that endure.</p>
+      <p>Expert in <strong>unifying engineering, operations, finance, and architecture</strong> to operationalize ideas, simplify complexity, and generate tangible business value. Respected for balancing big-picture foresight with hands-on depth, building trust across the enterprise, and consistently delivering clarity, momentum, and measurable impact.</p>
+      <p>Based in <strong>Long Island, NY</strong> — open to relocation for the right leadership opportunity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Professional Experience</div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">July 2019 — Present</div>
+      <div class="timeline-company">The Estée Lauder Companies Inc. — New York, NY</div>
+      <div class="timeline-role">Senior Vice President,<br>Global Technology</div>
+      <div class="timeline-meta">Direct Reports: 8 &nbsp;|&nbsp; Team: 800+ Global FTEs & Consultants &nbsp;|&nbsp; Budget: $114M+ CapEx & OpEx &nbsp;|&nbsp; Reported to: CTO</div>
+      <p class="timeline-summary">Led global digital engineering, infrastructure, and operational strategy for 600+ direct-to-consumer sites across all brands and regions — driving enterprise-wide modernization, cloud scaling, and regulatory compliance while delivering measurable business value under constrained budgets.</p>
+      <ul class="achievement-list">
+        <li>Increased D2C revenue by <strong>$72.6M</strong> by optimizing platform performance and hardening global cloud architecture</li>
+        <li>Reduced technology spend by <strong>$25.4M</strong> by consolidating 800+ vendors to 8 strategic partners and shifting to nearshore/offshore resourcing</li>
+        <li>Ensured uninterrupted experiences across 600+ global sites with cloud IaC frameworks enabling full-stack scalability within 10 minutes; improved incident MTTR by <strong>68%</strong></li>
+        <li>Accelerated feature deployment by <strong>70%</strong> by building unified product, engineering, data, and infrastructure teams</li>
+        <li>Cut hosting and licensing spend by <strong>$13.5M</strong> through BCG/Accenture/ISG benchmarking and restructured vendor agreements</li>
+        <li>Boosted audit compliance to <strong>100%</strong> across PCI, SOX, GDPR, and privacy frameworks globally</li>
+        <li>Enabled Tom Ford (<strong>$2.5B</strong>) acquisition integration as D2C tech workstream lead</li>
+        <li>Increased add-to-bag conversions <strong>25%+</strong> by deploying AI-powered personalized recommendations across 12 sites</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">January 2013 — June 2019</div>
+      <div class="timeline-company">The Estée Lauder Companies Inc. — New York, NY</div>
+      <div class="timeline-role">Vice President,<br>Global Technology</div>
+      <div class="timeline-meta">Direct Reports: 6 &nbsp;|&nbsp; Team: 250+ Global FTEs & Consultants &nbsp;|&nbsp; Budget: $40M+ CapEx & OpEx &nbsp;|&nbsp; Reported to: SVP Global Technology</div>
+      <p class="timeline-summary">Directed global ecommerce infrastructure, cloud environments, and worldwide site deployments during aggressive brand expansion — building the company's most profitable division with exceptional ROI across 36 brands and multiple regions.</p>
+      <ul class="achievement-list">
+        <li>Launched <strong>200 new DTC sites</strong> across multiple brands and global markets, driving revenue to $1M</li>
+        <li>Delivered <strong>43% ROI</strong> by scaling custom ecommerce architecture through lean engineering frameworks</li>
+        <li>Accelerated time-to-market by <strong>27%</strong> by standardizing global launch processes and integration playbooks</li>
+        <li>Reduced static load on core systems by <strong>93%</strong> via Akamai CDN offloading</li>
+        <li>Slashed <strong>$5M in OpEx</strong> by automating monitoring with scripted alerting and IaC deployments</li>
+        <li>Achieved <strong>zero security breaches</strong> with advanced encryption for payments and personal data</li>
+        <li>Resolved critical data-center migration with <strong>zero data loss</strong> across Oracle, Cisco, and fulfillment partners</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">September 2004 — January 2013</div>
+      <div class="timeline-company">The Estée Lauder Companies Inc. — New York, NY</div>
+      <div class="timeline-role">Executive Director</div>
+      <div class="timeline-meta">Direct Reports: 6 &nbsp;|&nbsp; Team: 250+ Consultants &nbsp;|&nbsp; Budget: $40M+ CapEx & OpEx &nbsp;|&nbsp; Reported to: VP Global Technology</div>
+      <p class="timeline-summary">Oversaw architecture, development, and deployment of the enterprise Oracle data model powering all D2C ecommerce operations — establishing the foundational data structures that became the backbone of the company's global platform.</p>
+      <ul class="achievement-list">
+        <li>Improved database performance by <strong>90%</strong> by redesigning core Oracle packages and transaction logic</li>
+        <li>Accelerated order-processing speed by <strong>30 minutes</strong> end-to-end</li>
+        <li>Enhanced payment security by <strong>100%</strong> with advanced encryption, tokenization, and PCI-aligned data handling</li>
+        <li>Reduced fulfillment errors <strong>80%</strong> by automating warehouse messaging and exception-handling</li>
+        <li>Cut manual processing by <strong>60 hours/week</strong> through inventory and order automation</li>
+        <li>Improved data accuracy <strong>80%</strong> with normalized structures supporting future CDP, AI, and analytics initiatives</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background: var(--slate);"></div>
+      <div class="timeline-date">Earlier Career</div>
+      <div class="timeline-company">Olympic Software International &nbsp;&amp;&nbsp; BAE Systems</div>
+      <div class="timeline-role">Senior Software Engineer &<br>Electronics Apprentice</div>
+      <p class="timeline-summary" style="margin-top: 0.8rem;">Six years as a Contracted Senior Software Engineer at Olympic Software International, preceded by international roles at BAE Systems as Electronics Apprentice, Technical Assistant, and Senior Software Engineer.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="credentials" id="credentials">
+  <div class="section-label">Education & Credentials</div>
+  <div class="section-title">Qualifications</div>
+  <div class="cred-grid">
+    <div class="cred-card reveal">
+      <span class="cred-icon">🎓</span>
+      <div class="cred-title">Higher National Certificate</div>
+      <div class="cred-org">MidKent College</div>
+    </div>
+    <div class="cred-card reveal">
+      <span class="cred-icon">🏛</span>
+      <div class="cred-title">Executive Leadership Program</div>
+      <div class="cred-org">The Estée Lauder Companies — Vassar College</div>
+    </div>
+    <div class="cred-card reveal">
+      <span class="cred-icon">🗄</span>
+      <div class="cred-title">Oracle Database Administration & Performance Tuning</div>
+      <div class="cred-org">Oracle Instructor-Led Certification</div>
+    </div>
+    <div class="cred-card reveal">
+      <span class="cred-icon">✈️</span>
+      <div class="cred-title">Private Pilot's License</div>
+      <div class="cred-org">Federal Aviation Administration</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-layout">
+    <div class="contact-left reveal">
+      <div class="section-label">Contact</div>
+      <div class="section-title">Let's Connect</div>
+      <p class="contact-subtext">Open to senior technology leadership opportunities and strategic advisory roles at scale.</p>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Phone</span>
+        <span class="contact-detail-value"><a href="tel:5164804557">516.480.4557</a></span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Email</span>
+        <span class="contact-detail-value"><a href="mailto:spwallis@gmail.com">spwallis@gmail.com</a></span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Location</span>
+        <span class="contact-detail-value">Long Island, NY — Open to Relocation</span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">LinkedIn</span>
+        <span class="contact-detail-value"><a href="#">View Profile →</a></span>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div class="availability-badge">
+        <div class="availability-dot"></div>
+        Available for New Opportunities
+      </div>
+      <div class="highlight-box">
+        <div class="highlight-box-title">What I Bring</div>
+        <p>Two decades of progressive leadership within a Fortune 500 global enterprise — translating ambiguity into structured action, stabilizing environments under pressure, and delivering clarity and measurable momentum where it matters most.</p>
+      </div>
+      <a href="mailto:spwallis@gmail.com" class="btn-primary" style="text-align:center;">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Simon Wallis — All rights reserved</p>
+  <div class="footer-logo">SW</div>
+  <p>Long Island, NY — Open to Relocation</p>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
